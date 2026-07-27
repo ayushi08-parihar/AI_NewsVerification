@@ -1,0 +1,3 @@
+"use client";
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+export function CredibilityChart({data}:{data:{name:string;value:number}[]}){return <div className="glass h-96 rounded-3xl p-5"><h3 className="mb-5 text-lg font-black">Credibility distribution</h3><ResponsiveContainer width="100%" height="82%"><BarChart data={data}><CartesianGrid strokeDasharray="3 3" vertical={false}/><XAxis dataKey="name" tick={{fontSize:11}} interval={0}/><YAxis/><Tooltip/><Bar dataKey="value" fill="#2563eb" radius={[8,8,0,0]}/></BarChart></ResponsiveContainer></div>}

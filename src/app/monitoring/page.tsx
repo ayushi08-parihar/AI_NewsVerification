@@ -1,0 +1,10 @@
+import { Activity, AlertTriangle, Radio, Rss } from "lucide-react";
+import { Badge } from "@/components/ui/Badge";
+const feed=[{title:"Viral post claims schools will close nationwide",source:"Social monitoring",risk:"High",topic:"Education"},{title:"Unverified health advisory is circulating in messaging groups",source:"Public feed",risk:"Medium",topic:"Health"},{title:"Energy programme announcement receives conflicting date reports",source:"RSS collection",risk:"Medium",topic:"Environment"}];
+const summaryCards = [
+  { icon: Rss, value: "24", label: "Feeds monitored" },
+  { icon: Activity, value: "86", label: "Articles today" },
+  { icon: AlertTriangle, value: "11", label: "Flagged items" },
+];
+
+export default function Monitoring(){return <div className="mx-auto max-w-7xl px-5 py-10"><div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"><div><p className="text-sm font-black uppercase tracking-widest text-blue-600">Scheduled collection</p><h1 className="mt-2 text-4xl font-black">Monitoring center</h1><p className="mt-2 text-slate-600">Track newly collected stories and claims requiring review.</p></div><Badge tone="green"><span className="mr-1 inline-block h-2 w-2 animate-pulse rounded-full bg-emerald-500"/>Collector active</Badge></div><div className="mt-7 grid gap-4 md:grid-cols-3">{summaryCards.map(({ icon: Icon, value, label })=><div key={label} className="glass rounded-2xl p-5"><Icon className="h-6 w-6 text-blue-600"/><div className="mt-3 text-3xl font-black">{value}</div><p className="text-sm text-slate-500">{label}</p></div>)}</div><div className="glass mt-6 rounded-3xl p-5"><h2 className="mb-4 flex items-center gap-2 text-xl font-black"><Radio className="text-blue-600"/>Live review queue</h2><div className="space-y-3">{feed.map(i=><div key={i.title} className="flex flex-col gap-3 rounded-2xl border border-slate-100 bg-white p-4 md:flex-row md:items-center md:justify-between"><div><p className="font-bold">{i.title}</p><p className="mt-1 text-xs text-slate-400">{i.source} · {i.topic}</p></div><Badge tone={i.risk==="High"?"red":"amber"}>{i.risk} risk</Badge></div>)}</div></div></div>}

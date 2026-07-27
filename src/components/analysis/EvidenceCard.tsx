@@ -1,0 +1,5 @@
+import { ExternalLink } from "lucide-react";
+import type { Evidence } from "@/types/evidence";
+import { Badge } from "@/components/ui/Badge";
+import { formatDate } from "@/lib/formatters";
+export function EvidenceCard({evidence}:{evidence:Evidence}){const tone=evidence.relationship==="supporting"?"green":evidence.relationship==="contradicting"?"red":"slate";return <article className="rounded-2xl border border-slate-200 bg-white p-4"><div className="flex flex-wrap items-center justify-between gap-2"><Badge tone={tone}>{evidence.relationship}</Badge><span className="text-xs font-semibold text-slate-400">Reliability {evidence.reliabilityScore}/100</span></div><h4 className="mt-3 font-bold text-slate-900">{evidence.title}</h4><p className="mt-1 text-xs font-semibold text-blue-700">{evidence.source} · {formatDate(evidence.publishedAt)}</p><p className="mt-3 text-sm leading-6 text-slate-600">{evidence.passage}</p><a className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-blue-600 hover:underline" href={evidence.url} target="_blank" rel="noreferrer">View source <ExternalLink className="h-3.5 w-3.5"/></a></article>}

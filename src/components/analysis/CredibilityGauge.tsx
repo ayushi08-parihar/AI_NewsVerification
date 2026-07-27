@@ -1,0 +1,4 @@
+export function CredibilityGauge({ score, label, confidence }: { score: number; label: string; confidence: string }) {
+  const angle = Math.min(100, Math.max(0, score)) * 3.6;
+  return <div className="glass flex flex-col items-center rounded-3xl p-7 text-center"><div className="relative grid h-44 w-44 place-items-center rounded-full" style={{background:`conic-gradient(#2563eb ${angle}deg,#dbeafe ${angle}deg)`}}><div className="grid h-36 w-36 place-items-center rounded-full bg-white"><div><div className="text-4xl font-black text-slate-900">{score}</div><div className="text-xs font-bold uppercase tracking-widest text-slate-400">out of 100</div></div></div></div><h2 className="mt-5 text-xl font-black">{label}</h2><p className="mt-1 text-sm text-slate-500">Confidence: {confidence}</p></div>;
+}

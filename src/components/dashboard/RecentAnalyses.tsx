@@ -1,0 +1,5 @@
+import Link from "next/link";
+import type { VerificationReport } from "@/types/report";
+import { Badge } from "@/components/ui/Badge";
+import { formatDate } from "@/lib/formatters";
+export function RecentAnalyses({reports}:{reports:VerificationReport[]}){return <div className="glass rounded-3xl p-5"><div className="mb-4 flex items-center justify-between"><h3 className="text-lg font-black">Recent analyses</h3><Link href="/history" className="text-sm font-bold text-blue-600">View all</Link></div><div className="divide-y divide-slate-100">{reports.map(r=><Link href={`/results/${r.analysisId}`} key={r.analysisId} className="flex flex-col gap-2 py-4 hover:bg-blue-50/40 md:flex-row md:items-center md:justify-between"><div><p className="font-bold text-slate-800">{r.article.title}</p><p className="mt-1 text-xs text-slate-400">{formatDate(r.createdAt)} · {r.article.topic}</p></div><div className="flex items-center gap-2"><Badge tone={r.credibility.score>=70?"green":r.credibility.score>=50?"amber":"red"}>{r.credibility.label}</Badge><strong>{r.credibility.score}</strong></div></Link>)}</div></div>}

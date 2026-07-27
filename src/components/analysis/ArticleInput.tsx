@@ -1,0 +1,14 @@
+"use client";
+import { useState } from "react";
+import { FileText, Link2, SearchCheck } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { Alert } from "@/components/ui/Alert";
+import { isValidHttpUrl, validateArticleText } from "@/lib/validators";
+import type { ArticleInput as Input } from "@/types/article";
+
+export function ArticleInput({ onSubmit, loading }: { onSubmit: (input: Input) => void; loading: boolean }) {
+  const [mode,setMode]=useState<"url"|"text">("url"); const [url,setUrl]=useState(""); const [title,setTitle]=useState(""); const [content,setContent]=useState(""); const [error,setError]=useState<string|null>(null);
+  function submit(e:React.FormEvent){e.preventDefault(); setError(null); if(mode==="url"){if(!isValidHttpUrl(url)){setError("Enter a valid HTTP or HTTPS article URL.");return;} onSubmit({url});} else {const issue=validateArticleText(title,content);if(issue){setError(issue);return;}onSubmit({title,content});}}
+  return <div className="glass rounded-3xl p-5 md:p-7"><div className="mb-5 flex rounded-xl bg-slate-100 p-1"><button onClick={()=>setMode("url")} className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2 font-semibold ${mode==="url"?"bg-white text-blue-700 shadow":"text-slate-500"}`}><Link2 className="h-4 w-4"/>Article URL</button><button onClick={()=>setMode("text")} className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2 font-semibold ${mode==="text"?"bg-white text-blue-700 shadow":"text-slate-500"}`}><FileText className="h-4 w-4"/>Paste text</button></div>
+  <form onSubmit={submit} className="space-y-4">{mode==="url"?<div><label className="mb-2 block text-sm font-bold text-slate-700">News article URL</label><input value={url} onChange={e=>setUrl(e.target.value)} placeholder="https://news-website.com/article" className="w-full rounded-xl border border-blue-100 bg-white px-4 py-3 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100"/></div>:<><div><label className="mb-2 block text-sm font-bold text-slate-700">Article title</label><input value={title} onChange={e=>setTitle(e.target.value)} placeholder="Enter the article headline" className="w-full rounded-xl border border-blue-100 bg-white px-4 py-3 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100"/></div><div><label className="mb-2 block text-sm font-bold text-slate-700">Article content</label><textarea value={content} onChange={e=>setContent(e.target.value)} rows={9} placeholder="Paste the complete article text here..." className="w-full resize-y rounded-xl border border-blue-100 bg-white px-4 py-3 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100"/></div></>}{error&&<Alert type="warning">{error}</Alert>}<Button type="submit" disabled={loading} className="w-full py-3"><SearchCheck className="mr-2 h-5 w-5"/>{loading?"Starting analysis...":"Analyze credibility"}</Button></form></div>;
+}

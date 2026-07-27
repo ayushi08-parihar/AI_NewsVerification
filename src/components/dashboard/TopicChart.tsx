@@ -1,0 +1,4 @@
+"use client";
+import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
+const colors=["#2563eb","#0ea5e9","#8b5cf6","#10b981","#f59e0b"];
+export function TopicChart({data}:{data:{name:string;value:number}[]}){return <div className="glass h-96 rounded-3xl p-5"><h3 className="mb-2 text-lg font-black">Topics analyzed</h3><ResponsiveContainer width="100%" height="78%"><PieChart><Pie data={data} dataKey="value" nameKey="name" innerRadius={60} outerRadius={100} paddingAngle={3}>{data.map((_,i)=><Cell key={i} fill={colors[i%colors.length]}/>)}</Pie><Tooltip/></PieChart></ResponsiveContainer><div className="flex flex-wrap justify-center gap-3 text-xs">{data.map((d,i)=><span key={d.name} className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-full" style={{background:colors[i%colors.length]}}/>{d.name}</span>)}</div></div>}

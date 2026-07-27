@@ -1,0 +1,2 @@
+import { ShieldCheck } from "lucide-react";
+export function Footer() { return <footer className="border-t border-blue-100 bg-white/70"><div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-7 text-sm text-slate-500 md:flex-row md:items-center md:justify-between"><div className="flex items-center gap-2 font-semibold text-slate-700"><ShieldCheck className="h-4 w-4 text-blue-600" />VeriNews AI</div><p>Evidence-based assistance—not an absolute declaration of truth.</p></div></footer>; }

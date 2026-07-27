@@ -1,0 +1,3 @@
+import { CheckCircle2, Circle, LoaderCircle } from "lucide-react";
+const steps=["Extracting article","Understanding content","Retrieving evidence","Verifying claims","Generating report"];
+export function AnalysisProgress({active=2}:{active?:number}){return <div className="glass rounded-2xl p-5"><h3 className="mb-4 font-bold">Analysis progress</h3><div className="space-y-3">{steps.map((s,i)=><div key={s} className="flex items-center gap-3">{i<active?<CheckCircle2 className="h-5 w-5 text-emerald-500"/>:i===active?<LoaderCircle className="h-5 w-5 animate-spin text-blue-600"/>:<Circle className="h-5 w-5 text-slate-300"/>}<span className={i<=active?"font-semibold text-slate-700":"text-slate-400"}>{s}</span></div>)}</div></div>}

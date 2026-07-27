@@ -1,0 +1,5 @@
+"use client";
+import { useState } from "react";
+import { Button } from "@/components/ui/Button";
+import { Alert } from "@/components/ui/Alert";
+export default function Login(){const[submitted,setSubmitted]=useState(false);return <div className="mx-auto max-w-md px-5 py-16"><div className="glass rounded-3xl p-7"><h1 className="text-3xl font-black">Welcome back</h1><p className="mt-2 text-sm text-slate-500">Login wiring can be connected to FastAPI JWT authentication.</p>{submitted&&<div className="mt-4"><Alert>Demo form submitted. Connect <code>/auth/login</code> to enable authentication.</Alert></div>}<form onSubmit={e=>{e.preventDefault();setSubmitted(true)}} className="mt-6 space-y-4"><input required type="email" placeholder="Email address" className="w-full rounded-xl border border-blue-100 px-4 py-3 outline-none focus:border-blue-500"/><input required type="password" placeholder="Password" className="w-full rounded-xl border border-blue-100 px-4 py-3 outline-none focus:border-blue-500"/><Button className="w-full" type="submit">Log in</Button></form></div></div>}
