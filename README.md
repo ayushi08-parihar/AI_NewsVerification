@@ -142,7 +142,7 @@ src/
 ## Clone Repository
 
 ```bash
-git clone https://github.com/yourusername/verinews-frontend.git
+git clone  https://github.com/ayushi08-parihar/AI_NewsVerification.git
 
 cd verinews-frontend
 ```
@@ -277,11 +277,7 @@ git push origin feature/NewFeature
 
 ---
 
-# 📄 License
 
-This project is licensed under the **MIT License**.
-
----
 
 <div align="center">
 
