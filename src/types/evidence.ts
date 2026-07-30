@@ -6,7 +6,7 @@ export interface Evidence {
   title: string;
   passage: string;
   url: string;
-  publishedAt: string;
+  publishedAt?: string;
   relationship: EvidenceRelationship;
   reliabilityScore: number;
   semanticSimilarity: number;

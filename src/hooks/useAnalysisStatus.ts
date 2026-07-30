@@ -7,5 +7,12 @@ export function useAnalysisStatus(analysisId: string) {
     queryKey: ["analysis", analysisId],
     queryFn: () => getReport(analysisId),
     enabled: Boolean(analysisId),
+    refetchInterval: (query) => {
+      const result = query.state.data;
+      if (!result || !("article" in result)) {
+        return result?.status === "failed" ? false : 1_000;
+      }
+      return false;
+    },
   });
 }

@@ -28,4 +28,5 @@ export interface VerificationReport {
 export interface AnalysisJob {
   analysisId: string;
   status: AnalysisStatus;
+  error?: string | null;
 }

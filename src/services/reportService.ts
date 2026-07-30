@@ -1,14 +1,14 @@
-import type { VerificationReport } from "@/types/report";
+import type { AnalysisJob, VerificationReport } from "@/types/report";
 import { apiClient } from "./apiClient";
 import { demoReport } from "./mockData";
 import { USE_MOCK_API } from "@/lib/constants";
 
-export async function getReport(analysisId: string): Promise<VerificationReport> {
+export async function getReport(analysisId: string): Promise<VerificationReport | AnalysisJob> {
   if (USE_MOCK_API) {
     await new Promise((resolve) => setTimeout(resolve, 400));
     return { ...demoReport, analysisId };
   }
-  const { data } = await apiClient.get<VerificationReport>(`/analyses/${analysisId}`);
+  const { data } = await apiClient.get<VerificationReport | AnalysisJob>(`/analyses/${analysisId}`);
   return data;
 }
 

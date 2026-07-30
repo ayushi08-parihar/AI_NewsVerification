@@ -142,9 +142,9 @@ src/
 ## Clone Repository
 
 ```bash
-git clone  https://github.com/ayushi08-parihar/AI_NewsVerification.git
+git clone https://github.com/ayushi08-parihar/AI_NewsVerification.git
 
-cd verinews-frontend
+cd AI_NewsVerification
 ```
 
 ---
@@ -165,11 +165,14 @@ Copy the example environment file:
 cp .env.local.example .env.local
 ```
 
-If you don't have the backend running:
+Use the real FastAPI backend:
 
 ```env
-NEXT_PUBLIC_USE_MOCK_API=true
+NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
+NEXT_PUBLIC_USE_MOCK_API=false
 ```
+
+See [`backend/README.md`](backend/README.md) for backend setup and verification-provider details.
 
 ---
 
@@ -184,6 +187,19 @@ Open:
 ```
 http://localhost:3000
 ```
+
+## Run the complete stack with Docker
+
+The stack runs in transparent local mode without external credentials. To enable live,
+web-grounded evidence retrieval, set `OPENAI_API_KEY` before starting Compose.
+
+```bash
+docker compose up --build
+```
+
+- Frontend: `http://localhost:3000`
+- API docs: `http://localhost:8000/docs`
+- API health: `http://localhost:8000/api/v1/health`
 
 ---
 

@@ -1,0 +1,11 @@
+.git/
+.next/
+node_modules/
+backend/.venv/
+backend/data/
+backend/.pytest_cache/
+backend/.ruff_cache/
+backend/tests/
+.env
+.env.local
+*.log
